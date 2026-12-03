@@ -1,0 +1,139 @@
+/* Custom magnetic cursor — only on fine pointers */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__inner,
+.cursor__outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cursor__inner {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-radius 0.28s ease;
+}
+
+.cursor__outer {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.32s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.cursor__label {
+  position: absolute;
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #050505;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* link */
+.cursor[data-state='link'] .cursor__outer {
+  width: 52px;
+  height: 52px;
+  border-color: #fff;
+}
+
+.cursor[data-state='link'] .cursor__inner {
+  width: 4px;
+  height: 4px;
+}
+
+/* button */
+.cursor[data-state='button'] .cursor__outer {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cursor[data-state='button'] .cursor__inner {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+/* project card */
+.cursor[data-state='project'] .cursor__outer {
+  width: 88px;
+  height: 36px;
+  border-radius: 9999px;
+  border-color: transparent;
+  background: #fff;
+}
+
+.cursor[data-state='project'] .cursor__inner {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.cursor[data-state='project'] .cursor__label {
+  opacity: 1;
+  color: #050505;
+}
+
+/* click */
+.cursor.is-click .cursor__outer,
+.cursor[data-state='click'] .cursor__outer {
+  width: 22px;
+  height: 22px;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.cursor.is-click .cursor__inner,
+.cursor[data-state='click'] .cursor__inner {
+  width: 10px;
+  height: 10px;
+}
+
+@media (pointer: coarse),
+  (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none !important;
+  }
+}
