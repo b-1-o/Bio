@@ -9,6 +9,7 @@ import { Projects } from '../app/components/sections/Projects'
 import TerminalRain from '../app/components/ui/TerminalRain'
 import { Hero } from './components/Hero'
 import './App.css'
+import './styles/cursor.css'
 
 const LazyPlayerUI = lazy(() => import('./ui/PlayerUI').then((module) => ({ default: module.PlayerUI })))
 
